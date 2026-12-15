@@ -1,0 +1,93 @@
+# Textes de SHPlugman. Couleurs avec &. Un texte vide n'est pas envoyé.
+
+# /shplugman sans argument ou avec une sous-commande inconnue. {sous-commandes} : sous-commandes permises.
+usage: "&7&l« &c&lSH &8&l» &7Utilisation : &c/shplugman <{sous-commandes}>"
+usage-load: "&7&l« &c&lSH &8&l» &7Utilisation : &c/shplugman load <jar|plugin>"
+usage-unload: "&7&l« &c&lSH &8&l» &7Utilisation : &c/shplugman unload <plugin>"
+usage-info: "&7&l« &c&lSH &8&l» &7Utilisation : &c/shplugman info <plugin>"
+
+# Velocity dont l'intérieur a changé. {version}, {manquants}
+non-supporte: "&7&l« &c&lSH &8&l» &7Cette version de Velocity (&c{version}&7) n'est pas prise en charge, il lui manque : &c{manquants}&7. Aucun plugin n'a été touché."
+# {operation}
+occupe: "&7&l« &c&lSH &8&l» &7Une autre opération est en cours ({operation}) : réessaie dans un instant."
+# {erreur}
+erreur-dossier: "&7&l« &c&lSH &8&l» &7Le dossier plugins/ ne se lit pas : &c{erreur}&7. Rien n'a été touché."
+erreur-interne: "&7&l« &c&lSH &8&l» &7Erreur inattendue : &c{erreur}&7. Détails dans la console."
+
+# Refus : rien n'a été touché. {plugin}, {nom} : nom tapé, {jar}, {version}, {erreur}...
+refus-lui-meme: "&7&l« &c&lSH &8&l» &7SHPlugman ne se charge ni ne se décharge lui-même : redémarre le proxy pour le mettre à jour."
+refus-jamais-a-chaud: "&7&l« &c&lSH &8&l» &c{plugin} &7ne se charge jamais à chaud (liste jamais-a-chaud de config.yml) : redémarre le proxy pour le mettre à jour. Rien n'a été touché."
+refus-pas-un-jar: "&7&l« &c&lSH &8&l» &c{plugin} &7fait partie de Velocity ou n'a pas été chargé depuis un jar de plugins/ : il ne se décharge pas."
+refus-inconnu: "&7&l« &c&lSH &8&l» &7Aucun plugin chargé ne s'appelle &c{nom}&7. La liste : &c/shplugman list&7."
+refus-jar-introuvable: "&7&l« &c&lSH &8&l» &7Aucun jar de plugins/ ne correspond à &c{nom}&7 (nom du fichier ou id du plugin)."
+refus-jar-illisible: "&7&l« &c&lSH &8&l» &c{jar} &7n'est pas un plugin Velocity lisible : &c{erreur}&7. Rien n'a été touché."
+refus-deja-charge: "&7&l« &c&lSH &8&l» &c{plugin} &7est déjà chargé (version {version}, {jar}). Pour le remplacer : &c/shplugman reload {plugin}&7."
+refus-doublon: "&7&l« &c&lSH &8&l» &7Plusieurs jars de plugins/ déclarent &c{plugin}&7 : {jars}. Retire-en un avant de recommencer. Rien n'a été touché."
+refus-dependances-manquantes: "&7&l« &c&lSH &8&l» &c{plugin} &7a besoin de &c{manquants}&7, qui n'est pas chargé. Rien n'a été touché."
+refus-utilise-unload: "&7&l« &c&lSH &8&l» &c{plugin} &7est utilisé par &c{utilisateurs}&7 : décharge-les d'abord. Rien n'a été touché."
+refus-utilise-reload: "&7&l« &c&lSH &8&l» &c{plugin} &7est utilisé par &c{utilisateurs}&7. Pour les recharger avec lui : &c/shplugman reload {plugin} -d&7. Rien n'a été touché."
+# {plugin}, {utilisateur} : plugin qui en dépend et ne peut pas être rechargé (raison sur la ligne suivante).
+refus-utilisateur: "&7&l« &c&lSH &8&l» &c{plugin} &7est utilisé par &c{utilisateur}&7, qui ne peut pas être rechargé avec lui. Rien n'a été touché."
+refus-pas-de-jar: "&7&l« &c&lSH &8&l» &7Aucun jar de plugins/ ne déclare plus &c{plugin}&7 : rechargement impossible. Rien n'a été touché."
+refus-circulaire: "&7&l« &c&lSH &8&l» &7Rechargement impossible, {erreur}. Rien n'a été touché."
+
+# /shplugman load. {plugin}, {version}, {jar}, {ms}
+load-ok: "&7&l« &a&lSH &8&l» &a{plugin} {version} &7chargé depuis &a{jar} &7en &a{ms} ms&7."
+# {etape}, {erreur}
+load-echec: "&7&l« &c&lSH &8&l» &c{plugin} &7n'a pas pu être chargé ({etape}) : &c{erreur}&7. Il n'est pas resté chargé."
+load-init-erreur: "&7&l« &c&lSH &8&l» &c{plugin} &7a levé une erreur pendant ProxyInitializeEvent : &c{erreur}&7. Il a été déchargé aussitôt."
+# {secondes}
+load-init-delai: "&7&l« &e&lSH &8&l» &e{plugin} &7n'a pas fini ProxyInitializeEvent après {secondes} s : il reste chargé, regarde la console."
+
+# /shplugman unload. {plugin}, {version}, {ms}, {ecoutes}, {commandes}, {taches}
+unload-ok: "&7&l« &a&lSH &8&l» &a{plugin} {version} &7déchargé en &a{ms} ms&7 : {ecoutes} écoute(s), {taches} tâche(s) et les commandes {commandes} retirées."
+# Lignes ajoutées quand un plugin ne se retire pas proprement. {plugin}, {erreur}, {secondes}, {fils}, {restes}
+unload-arret-erreur: "&7&l« &e&lSH &8&l» &e{plugin} &7a levé une erreur pendant ProxyShutdownEvent : &e{erreur}&7. Le déchargement a continué."
+unload-arret-delai: "&7&l« &e&lSH &8&l» &e{plugin} &7n'a pas fini ProxyShutdownEvent après {secondes} s : le déchargement a continué."
+unload-taches-interrompues: "&7&l« &e&lSH &8&l» &e{plugin} &7avait encore des tâches en cours après {secondes} s : elles ont été interrompues."
+unload-fils-restants: "&7&l« &e&lSH &8&l» &e{plugin} &7laisse des fils actifs qu'il n'arrête pas : &e{fils}&7. Son code reste en mémoire tant qu'ils tournent."
+unload-restes: "&7&l« &c&lSH &8&l» &7Pas retiré de &c{plugin} &7: &c{restes}&7."
+# {nombre}, {commandes}
+commandes-non-attribuees: "&8  ▪ &7{nombre} commande(s) du proxy n'indiquent pas leur plugin et restent en place : {commandes}"
+
+# /shplugman reload <plugin>. {plugin}, {avant}, {apres} : versions, {jar}, {ms}
+reload-ok: "&7&l« &a&lSH &8&l» &a{plugin} &7rechargé : &a{avant} → {apres} &7({jar}) en &a{ms} ms&7."
+# {plugins} : plugins rechargés avec lui (-d), dans l'ordre de chargement.
+reload-utilisateurs: "&7&l« &a&lSH &8&l» &7Rechargés avec lui : &a{plugins}&7."
+# {decharges}, {recharges}, {rates}, {ms}
+reload-partiel: "&7&l« &c&lSH &8&l» &7Rechargement de &c{plugin} &7incomplet en {ms} ms : déchargés {decharges}, rechargés {recharges}, &cpas rechargés {rates}&7."
+# {dependances}
+reload-bloque: "&7&l« &c&lSH &8&l» &c{plugin} &7pas rechargé : il a besoin de {dependances}, qui n'a pas pu l'être."
+# Détail de chaque plugin retiré. {plugin}, {ecoutes}, {taches}, {commandes}
+reload-detail: "&8  ▪ &7{plugin} : {ecoutes} écoute(s), {taches} tâche(s), commandes {commandes} retirées puis recréées."
+
+# /shplugman info
+info-titre: "&7&l« &e&lSH &8&l» &e{plugin} {version} &7({nom}), par {auteurs}"
+info-jar: "&8  ▪ &7Jar : &e{jar}"
+info-jar-modifie: "&8  ▪ &7Jar : &e{jar} &c(changé sur le disque depuis le chargement)"
+info-jar-absent: "&8  ▪ &7Jar : &e{jar} &c(plus dans plugins/)"
+info-sans-jar: "&8  ▪ &7Fait partie de Velocity."
+info-charge-demarrage: "&8  ▪ &7Chargé au démarrage du proxy."
+# {date}, {par}
+info-charge-a-chaud: "&8  ▪ &7Chargé à chaud le &e{date} &7par {par}."
+info-dependances: "&8  ▪ &7Dépend de : {dependances}"
+info-utilisateurs: "&8  ▪ &7Utilisé par : {utilisateurs}"
+info-contenu: "&8  ▪ &7{ecoutes} écoute(s), {taches} tâche(s) planifiée(s), commandes : {commandes}"
+info-jamais-a-chaud: "&8  ▪ &cJamais à chaud&7 : le proxy redémarre pour le mettre à jour."
+info-non-charge: "&7&l« &e&lSH &8&l» &e{plugin} &7n'est pas chargé ; son jar &e{jar} &7(version {version}) est dans plugins/."
+
+# /shplugman list. {nombre}, {plugin}, {version}, {jar}, {jars}, {plugins}, {manquants}
+list-titre: "&7&l« &e&lSH &8&l» &7Plugins du proxy (&e{nombre}&7) :"
+list-plugin: "&8  ▪ &a{plugin} &7{version} &8({jar})"
+list-plugin-a-chaud: "&8  ▪ &e{plugin} &7{version} &8({jar}, chargé à chaud)"
+list-plugin-jamais: "&8  ▪ &c{plugin} &7{version} &8({jar}, jamais à chaud)"
+list-jars-libres: "&7Jars pas chargés : &e{jars}"
+list-jars-autres: "&7Autres jars d'un plugin déjà chargé : &e{jars}"
+list-jars-illisibles: "&7Jars illisibles : &c{jars}"
+list-anciens: "&7Plugins déchargés encore en mémoire : &e{nombre} &8({plugins}), libérés au prochain passage complet du ramasse-miettes."
+list-non-supporte: "&cChargement à chaud refusé sur cette version de Velocity, il manque : {manquants}"
+
+# /shplugman reload
+config-ok: "&7&l« &a&lSH &8&l» &7Configuration rechargée."
+# {fichier}, {erreur}
+config-erreur: "&7&l« &c&lSH &8&l» &7Rechargement refusé, ancienne configuration gardée : &c{fichier} &7({erreur})."

@@ -1,0 +1,47 @@
+# SHPlugman : charge, décharge et recharge les plugins du proxy sans le redémarrer.
+#
+# Chargement : le jar est cherché dans plugins/ par son nom de fichier ou par l'id de son velocity-plugin.json. Avant
+# que rien ne bouge, il est vérifié : lisible, pas déjà chargé, seul jar de plugins/ pour cet id, dépendances
+# obligatoires chargées. Le plugin est ensuite créé comme au démarrage du proxy (même chargeur, même injection :
+# Logger, ProxyServer, @DataDirectory, PluginContainer…), ses écoutes sont inscrites et lui seul reçoit
+# ProxyInitializeEvent. Une erreur pendant ce ProxyInitializeEvent le décharge aussitôt.
+# Déchargement : refusé tant qu'un plugin chargé dépend de lui. Lui seul reçoit ProxyShutdownEvent, puis ses écoutes,
+# ses commandes, ses tâches planifiées et son exécuteur sont retirés, il quitte la liste des plugins et son chargeur
+# de classes est fermé. La réponse dit ce qui a été retiré, et ce qui est resté (fils qu'il n'arrête pas, commandes
+# sans plugin indiqué).
+# Rechargement : déchargement puis chargement depuis le jar présent dans plugins/ (même renommé), toutes les
+# vérifications faites avant. La réponse donne le temps total.
+# Une opération à la fois, sur le fil de SHPlugman. Si ce Velocity ne contient pas tout ce dont SHPlugman a besoin,
+# chaque opération est refusée sans toucher aucun plugin ; la console le dit au démarrage.
+#
+# Commande : /shplugman
+#   load <jar|plugin>       Charge un plugin de plugins/ (nom du fichier ou id du plugin).
+#   unload <plugin>         Décharge un plugin.
+#   reload <plugin> [-d]    Recharge un plugin depuis son jar ; -d recharge aussi les plugins qui en dépendent.
+#   info <plugin>           Version, jar, dépendances, écoutes, commandes et tâches d'un plugin.
+#   list                    Plugins chargés et jars de plugins/ qui ne le sont pas.
+#   reload                  Relit config.yml et messages.yml.
+#
+# Permissions (nœuds à accorder dans le LuckPerms du proxy, la console passe toujours) :
+#   shplugman.admin           Toutes les sous-commandes.
+#   shplugman.admin.load      /shplugman load
+#   shplugman.admin.unload    /shplugman unload
+#   shplugman.admin.reload    /shplugman reload, d'un plugin comme de la configuration
+#   shplugman.admin.info      /shplugman info
+#   shplugman.admin.list      /shplugman list
+
+# Plugins jamais chargés, déchargés ni rechargés à chaud (id de velocity-plugin.json) : le proxy redémarre pour les
+# mettre à jour. SHPlugman ne se touche jamais lui-même, qu'il soit dans la liste ou non.
+jamais-a-chaud:
+  - luckperms
+  - litebans
+  - sonar
+  - viaversion
+  - shplugman
+
+delais:
+  # Secondes laissées à un plugin pour finir ProxyInitializeEvent ou ProxyShutdownEvent quand il y répond en différé
+  # (Continuation, EventTask). Passé ce délai, l'opération continue et la réponse le signale.
+  evenement-secondes: 30
+  # Secondes laissées aux tâches en cours d'un plugin déchargé pour finir, avant de les interrompre.
+  taches-secondes: 5
