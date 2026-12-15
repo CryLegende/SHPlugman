@@ -855,6 +855,7 @@ final class Operations {
             } catch (IOException | ReflectiveOperationException | RuntimeException e) {
                 restes.add("chargeur de classes (" + message(e) + ")");
             }
+            anciens.removeIf(a -> a.chargeur().get() == null);
             anciens.add(new Ancien(id, new WeakReference<>(chargeur)));
         }
         List<String> fils = filsRestants(chargeur, paquet, d);
